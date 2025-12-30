@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender</title>
+</head>
+<body>
+    <h1>Send Notification</h1>
+    <input type="text" id="postCreatedBy" placeholder="Post Created By">
+    <input type="text" id="postTitle" placeholder="Post title">
+    <button id="sendButton">Send Notification</button>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io()
+        document.getElementById('sendButton').addEventListener('click', () => {
+            const postCreatedBy = document.getElementById('postCreatedBy').value
+            const postTitle = document.getElementById('postTitle').value
+                if(postCreatedBy.trim() && postTitle.trim()){
+                    socket.emit('sendNotification', {postCreatedBy, postTitle})
+                    alert('Notifications Sent')
+                    document.getElementById('postCreatedBy').value = ''
+                    document.getElementById('postTitle').value = ''
+                }else{
+                    alert('Please fill the fields')
+                }
+
+        })
+    </script>
+</body>
+</html>
